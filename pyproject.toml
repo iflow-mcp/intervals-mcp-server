@@ -1,11 +1,12 @@
+## Here's my code: 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "intervals-mcp-server"
+name = "iflow-mcp_intervals-mcp-server"
 version = "0.1.0"
-description = "A Model Context Protocol server for Intervals.icu"
+description = "A Model Context Protocol server for connecting Claude with the Intervals.icu API"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.12"
 license = { text = "GPL-3.0-only" }
@@ -36,7 +37,8 @@ packages = ["src/intervals_mcp_server"]
 [tool.hatch.envs.default.scripts]
 test = "pytest -q"
 
-
+[project.scripts]
+intervals-mcp-server = "src.intervals_mcp_server.server:main"
 
 [tool.ruff]
 # Exclude a variety of commonly ignored directories.
